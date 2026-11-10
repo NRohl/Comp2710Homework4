@@ -1,0 +1,12 @@
+Strike/Spare - get points from next two rolls for strike and next one 
+ roll for spare and add to strike/spare frame (previous frame?).
+If on frame 10 don't forget to add two or one more rolls for stike/spare. 
+Make sure all scoring is correct. 
+Modify main to accept the number of players as a command line argument.
+Bowling frames are linked lists. 
+Create an array of pointers to the heads of each linked list of frames. 
+Use a loop to dynamically create 10 frames for each player and save pointer
+ to first item in list. 
+Frames should be stored on head using new command. 
+Frames should know when to pass it off to the next frame. 
+See rubric in PDF.
