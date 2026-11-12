@@ -11,10 +11,15 @@ class Bowling_Frame
 		bool spare_;
 		bool roll_one_;
 		bool roll_two_;
-
+		bool score_calculated_;
+		bool strike_calculated_;
+		bool spare_calculated_;
 		int total_score_;
 		int frame_num_;
 		int frame_score_;
+		bool bonus_;
+		int bonus1_;
+		int bonus2_;
 
 		Bowling_Frame * next_frame_;
 		Bowling_Frame * prev_frame_;
@@ -41,6 +46,12 @@ class Bowling_Frame
 		int frame_num();
 		int frame_score();
 		void update_scores();
+		bool score_calculated();
+		bool strike_calculated();
+		bool spare_calculated();
+		bool bonus();
+		int bonus1();
+		int bonus2();
 };
 
 #endif

@@ -22,6 +22,7 @@ int current_game_total(Bowling_Frame * first_frame)
 
 int main()
 {
+	// Add logic to get num players and create game for num players
 	//make frames
 	Bowling_Frame * f1 = new Bowling_Frame(1);
 	Bowling_Frame * f2 = new Bowling_Frame(2);
@@ -36,18 +37,24 @@ int main()
 	f3->prev_frame(f2);	
 
 	//set frame scores	
+	// Roll 1&2
 	f1->update_scores();
 	f1->update_scores();
 	cout << "Frame 1 Total: " << current_game_total(f1) << endl;
-
+	// Roll 3&4
 	f1->update_scores();
 	f1->update_scores();
 	cout << "Frame 1 and 2 Total: " << current_game_total(f1) << endl;
 
-
+	// Rolls 5&6
 	f1->update_scores();
 	f1->update_scores();
 	cout << "Frame 1,2,and 3 Total: " << current_game_total(f1) << endl;
+
+	// Check for bonus 
+	f1->update_scores();
+	f1->update_scores();
+	cout << "Frame 1,2,and 3 Total with bonus rolls: " << current_game_total(f1) << endl;
 
 	//print values
 	cout << "Frame " << f1->frame_num() << ": " << endl
