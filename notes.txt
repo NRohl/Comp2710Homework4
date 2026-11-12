@@ -17,14 +17,12 @@ Make sure to run update scores twice per frame.
 
 Make sure to print score updates on each frame. 
 
-Add loop for ten frames
-
-Add loop for each player to role one frame at a time
-
-Add loop for number of players
+Add loop for each player to play the game one at a time ( ten frame a piece so probably a nested loop)
 
 Add logic to get number of players as a command line argument
 
 Double check rubric
 
 Example execution ./a.out 5
+
+Use ./run.sh to test as that is what will be passed to the Jenkins server
