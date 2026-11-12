@@ -26,3 +26,5 @@ Add loop for number of players
 Add logic to get number of players as a command line argument
 
 Double check rubric
+
+Example execution ./a.out 5
