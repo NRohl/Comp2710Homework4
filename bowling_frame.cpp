@@ -74,6 +74,40 @@ void Bowling_Frame::update_scores()
 	else if (next_frame_) 	next_frame_->update_scores();
 
 	frame_score_ = score1_ + score2_;
+	// STRIKE LOGIC
+	if (strike() ){
+		if(next_frame_){
+
+		}
+		// Award bonus rolls
+		else {
+			std::uniform_int_distribution<std::mt19937::result_type> dist10(0, 10);
+			int bonus1 = dist10(rng);
+			// if bonus is strike
+			int bonus2;
+			if (bonus1 == 10){
+				bonus2 = dist10(rng);
+			}
+			else {
+				std::uniform_int_distribution<std::mt19937::result_type> distX(0,10 - bonus1);
+				bonus2 = distX(rng);
+			}
+			frame_score_ += bonus1 + bonus2;
+		}
+	}
+	// SPARE LOGIC
+	if (spare()){
+		if (next_frame_){
+
+		}
+		// Award bonus roll
+		else {
+			std::uniform_int_distribution<std::mt19937::result_type> dist10(0, 10);
+			int bonus1 = dist10(rng);
+			frame_score_ += bonus1;
+		}
+	}
+	return;
 }
 
 

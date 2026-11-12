@@ -1,6 +1,6 @@
 Strike/Spare - get points from next two rolls for strike and next one 
  roll for spare and add to strike/spare frame (previous frame?).
-If on frame 10 don't forget to add two or one more rolls for stike/spare. 
+If on frame 10 don't forget to add two or one more rolls for strike/spare. 
 Make sure all scoring is correct. 
 Modify main to accept the number of players as a command line argument.
 Bowling frames are linked lists. 
