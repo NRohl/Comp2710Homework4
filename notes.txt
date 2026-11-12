@@ -10,3 +10,19 @@ Use a loop to dynamically create 10 frames for each player and save pointer
 Frames should be stored on head using new command. 
 Frames should know when to pass it off to the next frame. 
 See rubric in PDF.
+
+Scoring should be running correctly per my testing.
+
+Make sure to run update scores twice per frame. 
+
+Make sure to print score updates on each frame. 
+
+Add loop for ten frames
+
+Add loop for each player to role one frame at a time
+
+Add loop for number of players
+
+Add logic to get number of players as a command line argument
+
+Double check rubric
