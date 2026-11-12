@@ -51,11 +51,6 @@ int main()
 	f1->update_scores();
 	cout << "Frame 1,2,and 3 Total: " << current_game_total(f1) << endl;
 
-	// Check for bonus 
-	f1->update_scores();
-	f1->update_scores();
-	cout << "Frame 1,2,and 3 Total with bonus rolls: " << current_game_total(f1) << endl;
-
 	//print values
 	cout << "Frame " << f1->frame_num() << ": " << endl
 		 << " Score 1: " << f1->score1() << endl
