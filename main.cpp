@@ -1,6 +1,7 @@
 #include <iostream>
 #include "bowling_frame.h"
 #include <random>
+#include <cstdlib>
 
 using namespace std;
 
@@ -20,8 +21,9 @@ int current_game_total(Bowling_Frame * first_frame)
 	return game_total;	
 }
 
-int main()
+int main(int argc, char *argv[])
 {
+	/* this is crap but ill keep it just in case i want to do something with it idk
 	// Add logic to get num players and create game for num players
 	//make frames
 	Bowling_Frame * f1 = new Bowling_Frame(1);
@@ -75,5 +77,96 @@ int main()
 
 		traverse = traverse->next_frame();
 	}
+	*/
 
+	if(argc != 2)
+	{
+		cout << "Need 2 players to continue!" << endl;
+		return 1;
+	}
+	
+	cout << "Player Count is 2" << endl;
+
+	int num_players = atoi(argv[1]);
+
+	//Make frames
+	Bowling_Frame ** players = new Bowling_Frame*[num_players];
+
+	for(int i = 0; i < num_players; i++)
+	{
+		Bowling_Frame * f1 = NULL;
+		Bowling_Frame * previous = NULL;
+
+		for(int j = 1; j <= 10; j++)
+		{
+			Bowling_Frame * current = new Bowling_Frame(j);
+
+			if(f1 == NULL)
+			{
+				f1 = current;
+			}
+
+			//link frames
+			if(previous != NULL)
+			{
+				previous->next_frame(current);
+				current->prev_frame(previous);
+			}
+
+			previous = current;
+		}
+
+		players[i] = f1;
+	}
+
+	//Frame scores	
+	for(int i = 0; i < num_players; i++)
+	{
+		Bowling_Frame * traverse = players[i];
+
+		while(traverse)
+		{
+			//Rolling
+			traverse->update_scores();
+			traverse->update_scores();
+
+			traverse = traverse->next_frame();
+		}
+	}
+
+	//Print values
+	for(int i = 0; i < num_players; i++)
+	{
+		//Iterate through list and print values
+		Bowling_Frame * traverse = players[i];
+	
+		while(traverse)
+		{
+			cout << "Frame " << traverse->frame_num() << ": " << i + 1 << endl
+			 	 << " Score 1: " << traverse->score1() << endl
+			 	 << " Score 2: " << traverse->score2() << endl;
+
+			traverse = traverse->next_frame();
+		}
+
+		cout << "Total Game Score for player:"  << i + 1 << " "
+			 << current_game_total(players[i]) << endl;
+	}
+
+	//delete frames
+	for(int i = 0; i < num_players; i++)
+	{
+		Bowling_Frame * traverse = players[i];
+
+		while(traverse)
+		{
+			Bowling_Frame * next = traverse->next_frame();
+			delete traverse;
+			traverse = next;
+		}
+	}
+
+	delete [] players;
+
+	return 0;
 }
