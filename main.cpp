@@ -79,15 +79,15 @@ int main(int argc, char *argv[])
 	}
 	*/
 
-	if(argc != 2)
+	if(argc > 2)
 	{
-		cout << "Need 2 players to continue!" << endl;
+		cout << "Need more players to continue!" << endl;
 		return 0;
 	}
 
-	cout << "Player Count is 2" << endl;
-
 	int num_players = atoi(argv[1]);
+
+	cout << "Player Count is: " << num_players << endl;
 
 	//Make frames
 	Bowling_Frame ** players = new Bowling_Frame*[num_players];
@@ -149,8 +149,8 @@ int main(int argc, char *argv[])
 			traverse = traverse->next_frame();
 		}
 
-		cout << "\nTotal Game Score for player: "  << i + 1 << "\n"
-			 << current_game_total(players[i]) << endl;
+		cout << "\nTotal Game Score for Player "  << i + 1 << ": "
+			 << current_game_total(players[i]) << "\n" << endl;
 	}
 
 	//delete frames
