@@ -26,3 +26,5 @@ Double check rubric
 Example execution ./a.out 5
 
 Use ./run.sh to test as that is what will be passed to the Jenkins server
+
+Remember how I wrote it to execute. 
