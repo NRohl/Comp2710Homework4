@@ -119,6 +119,8 @@ int main(int argc, char *argv[])
 	}
 
 	//Frame scores	
+	// Update scores by calling the first frame everytime. Otherwise scoring may not work correctly. 
+	// REPLACE with For loop as no need for traversing
 	for(int i = 0; i < num_players; i++)
 	{
 		Bowling_Frame * traverse = players[i];
