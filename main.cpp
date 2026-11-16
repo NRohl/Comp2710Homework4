@@ -142,14 +142,14 @@ int main(int argc, char *argv[])
 	
 		while(traverse)
 		{
-			cout << "Frame " << traverse->frame_num() << ": " << i + 1 << endl
+			cout << "Frame " << traverse->frame_num() << ": " << endl
 			 	 << " Score 1: " << traverse->score1() << endl
 			 	 << " Score 2: " << traverse->score2() << endl;
 
 			traverse = traverse->next_frame();
 		}
 
-		cout << "Total Game Score for player:"  << i + 1 << " "
+		cout << "\nTotal Game Score for player: "  << i + 1 << "\n"
 			 << current_game_total(players[i]) << endl;
 	}
 
