@@ -157,14 +157,16 @@ int main(int argc, char *argv[])
 			 << current_game_total(players[i]) << "\n" << endl;
 	}
 
-	//delete frames
+	//Delete frames
 	for(int i = 0; i < num_players; i++)
 	{
 		Bowling_Frame * traverse = players[i];
 
-		while(traverse)
+		while(traverse != NULL)
 		{
 			Bowling_Frame * next = traverse->next_frame();
+			traverse->next_frame(NULL);
+			traverse->prev_frame(NULL);
 			delete traverse;
 			traverse = next;
 		}
