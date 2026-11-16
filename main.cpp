@@ -79,15 +79,19 @@ int main(int argc, char *argv[])
 	}
 	*/
 
-	if(argc > 2)
+	if(argc != 2)
 	{
-		cout << "Need more players to continue!" << endl;
+		cout << "Please enter the number of players!" << endl;
 		return 0;
 	}
 
 	int num_players = atoi(argv[1]);
 
-	cout << "Player Count is: " << num_players << endl;
+	if(num_players <= 0)
+    {
+        cout << "Invalid number of players!" << endl;
+        return 0;
+    }
 
 	//Make frames
 	Bowling_Frame ** players = new Bowling_Frame*[num_players];
