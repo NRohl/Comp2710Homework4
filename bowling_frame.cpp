@@ -69,7 +69,6 @@ int Bowling_Frame::frame_score()
 
 void Bowling_Frame::update_scores()
 {
-	std::cout << frame_num_ << " " << score1_ << " " << score2_ << " " << bonus1_ << " " << bonus2_ << std::endl;
 	std::uniform_int_distribution<std::mt19937::result_type> dist10(0, 10);
 	// Roll one logic
 	if (!roll_one_)
@@ -153,7 +152,6 @@ void Bowling_Frame::update_scores()
 		// Keep from re-executing
 		spare_calculated_ = true;
 	}
-	std::cout << frame_num_ << " " << score1_ << " " << score2_ << " " << bonus1_ << " " << bonus2_ << std::endl;
 	return;
 }
 
