@@ -82,9 +82,9 @@ int main(int argc, char *argv[])
 	if(argc != 2)
 	{
 		cout << "Need 2 players to continue!" << endl;
-		return 1;
+		return 0;
 	}
-	
+
 	cout << "Player Count is 2" << endl;
 
 	int num_players = atoi(argv[1]);
