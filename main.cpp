@@ -32,6 +32,12 @@ int main(int argc, char *argv[])
 
 	int num_players = atoi(argv[1]);
 
+	if(num_players < 1)
+	{
+		cout << "Error incorrect number of players" << endl;
+		return 0;
+	}
+
 	//Make frames
 	Bowling_Frame ** players = new Bowling_Frame*[num_players];
 
@@ -67,9 +73,7 @@ int main(int argc, char *argv[])
 	// REPLACE with For loop as no need for traversing
 	for(int i = 0; i < num_players; i++)
 	{
-		Bowling_Frame * traverse = players[i];
-
-		for(int i = 0; i < num_players; i++ ){
+		for(int j = 0; j < 10; j++ ){
 			players[i]->update_scores();
 			players[i]->update_scores();
 		}
